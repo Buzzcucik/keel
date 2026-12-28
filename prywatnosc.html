@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prywatność i cookies, Keel</title>
+<meta name="description" content="Co zapisuje strona i program Keel, gdzie to leży i jak to usunąć.">
+<meta name="theme-color" content="#0e0e10">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="strona.css">
+</head>
+<body>
+<header><a class="marka" href="./"><img src="ikona.svg" alt="" width="32" height="32">Keel</a></header>
+<main class="tekst">
+<h1>Prywatność i cookies</h1>
+<p>Stan na 28 grudnia 2026. Autor programu nie dostaje od Ciebie żadnych danych. Wszystko, co zapisuje Keel, leży na komputerze, na którym działa program.</p>
+
+<h2>Ta strona</h2>
+<p>Keel nie ustawia tu plików cookies, nie liczy odwiedzin i nie wyświetla reklam. Stronę i plik do pobrania udostępnia GitHub, który widzi adres IP i może ustawić własne pliki cookies. Zasady opisuje <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub w swojej polityce prywatności</a>.</p>
+
+<h2>Co zapisuje przeglądarka lub okno programu</h2>
+<div class="tabela"><table>
+<thead><tr><th>Nazwa</th><th>Po co</th><th>Jak długo</th></tr></thead>
+<tbody>
+<tr><td>sesja (cookie w panelu)</td><td>Pamięta, że jesteś po zalogowaniu. Bez niego panel nie działa</td><td>12 godzin albo do wylogowania</td></tr>
+<tr><td>motyw (pamięć przeglądarki, panel i pokaz)</td><td>Pamięta wybrany wygląd panelu</td><td>Do wyczyszczenia danych przeglądarki</td></tr>
+<tr><td>keel (pamięć podręczna panelu)</td><td>Trzyma pliki wyglądu, bez Twoich danych</td><td>Do aktualizacji programu</td></tr>
+</tbody></table></div>
+<p>To tylko rzeczy potrzebne do działania, bez śledzenia. Dlatego nie ma okienka z pytaniem o zgodę.</p>
+
+<h2>Co zapisuje program</h2>
+<ul>
+<li>Token bota i ustawienia.</li>
+<li>Loginy oraz skróty haseł. Samego hasła program nie zapisuje.</li>
+<li>Czas i rodzaj urządzenia z 10 ostatnich logowań.</li>
+<li>Dane z serwerów Discorda potrzebne funkcjom: informacje o ticketach i oceny, ostrzeżenia i kary, punkty, sugestie, przypomnienia, udział w konkursach oraz dziennik działań.</li>
+<li>Dodane zdjęcia i kopie ustawień z ostatnich 14 dni.</li>
+</ul>
+<p>Bot wymienia dane tylko z Discordem. Zapis zamkniętego ticketu trafia na wybrany przez Ciebie kanał logów na Discordzie.</p>
+
+<h2>Jak to jest chronione</h2>
+<ul>
+<li>Pliki z danymi szyfruje AES-256-GCM. Klucz zamyka system Windows i otwiera go tylko to samo konto na tym samym komputerze.</li>
+<li>Hasła chroni scrypt, a po kilku błędnych próbach logowanie się blokuje.</li>
+<li>Panel działa tylko na tym komputerze. Nigdy nie pokazuje zapisanego tokenu.</li>
+<li>Bot ma dostęp tylko do swojego folderu i nie może uruchamiać innych programów.</li>
+</ul>
+<p>Żadne zabezpieczenie nie jest całkowite. Wirus działający na Twoim koncie Windows może odczytać to, co Ty. Jeśli podejrzewasz wyciek, od razu kliknij Reset Token na stronie Discorda dla twórców.</p>
+<p>Kopia pobrana przyciskiem w panelu nie jest zaszyfrowana. Trzymaj ją w bezpiecznym miejscu. Po przejęciu komputera, zmianie konta Windows albo wymuszonej zmianie hasła przez administratora zaszyfrowanych plików może nie dać się otworzyć.</p>
+
+<h2>Jeśli prowadzisz bota na serwerze</h2>
+<p>To Ty decydujesz, jakie dane osób z serwera zbiera bot, więc to Ty za nie odpowiadasz. Powiedz im o tym i usuń ich dane, gdy o to poproszą.</p>
+
+<h2>Usunięcie danych</h2>
+<p>Zakończ program i usuń folder <code>%LOCALAPPDATA%\Keel</code>. Znikną wszystkie dane razem z kluczem. Wiadomości wysłane na Discorda usuwa się na Discordzie.</p>
+
+<h2>Pytania i zgłoszenia błędów</h2>
+<p>Napisz w zakładce <a id="zgloszenia" href="https://github.com/Buzzcucik/keel/issues">Issues na GitHubie</a>. To miejsce publiczne, więc nie wklejaj tam tokenu ani haseł.</p>
+</main>
+<footer><a href="./">Strona główna</a></footer>
+</body>
+</html>
