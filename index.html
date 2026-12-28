@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keel</title>
@@ -10,9 +10,12 @@
 <meta name="theme-color" content="#0e0e10">
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="stylesheet" href="fale.css">
 <link rel="stylesheet" href="strona.css">
 </head>
 <body>
+<div class="fale" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="postep" aria-hidden="true"></div>
 <header><span class="marka"><img src="ikona.svg" alt="" width="32" height="32">Keel</span><a href="https://github.com/Buzzcucik/keel">GitHub</a></header>
 <main>
 <section class="start">
@@ -21,7 +24,15 @@
 <div class="przyciski"><a class="gl" href="Keel.exe" download>Pobierz na Windows</a><a class="cichy" href="pokaz/">Zobacz pokaz</a></div>
 <p class="maly">Windows 10 lub 11, 64-bitowy. 39 MB.</p>
 </section>
-<img class="obraz" src="panel.png" width="1440" height="900" alt="Panel Keel: przegląd serwera z ticketami i listą funkcji">
+<section class="ekrany" aria-label="Ekrany panelu">
+<div class="scena"><div class="rama"><img src="ekran-przeglad.png" width="1440" height="900" alt="Panel Keel: przegląd serwera z ticketami i listą funkcji" class="teraz"><img src="ekran-tickety.png" width="1440" height="900" alt="Panel Keel: ustawienia ticketów z podglądem wiadomości"><img src="ekran-ogloszenia.png" width="1440" height="900" alt="Panel Keel: edytor ogłoszenia z podglądem"><img src="ekran-emotki.png" width="1440" height="900" alt="Panel Keel: lista animowanych emotek"></div></div>
+<div class="kroki"><div class="krok teraz"><h2>Przegląd</h2><p>Od razu widzisz, kto czeka na odpowiedź i co działo się na serwerze.</p></div><div class="krok"><h2>Tickety</h2><p>Każdy temat ma swoją ikonę, kolor i pytania. Rozmowa otwiera się na prywatnym kanale.</p></div><div class="krok"><h2>Ogłoszenia</h2><p>Wybierasz szablon, dodajesz zdjęcie i świecący pasek, a bot wysyła wiadomość o ustalonej porze.</p></div><div class="krok"><h2>Emotki</h2><p>75 animowanych ikon i Twoje własne, do użycia w każdej wiadomości.</p></div></div>
+</section>
+<section class="tasmy" aria-hidden="true">
+<img class="swiatlo" src="pokaz/paski/neon-tecza.gif" alt="">
+<div class="tasma"><div><img src="ruch/k_rakieta.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_piorun.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_konfetti.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_ogien.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_diament.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_vip.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_prezent.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_tort.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_duch.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_robot.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_gwiazda.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_moneta.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_serce.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_nowe.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_tarcza.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_korona.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_live.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_hot.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_rakieta.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_piorun.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_konfetti.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_ogien.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_diament.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_vip.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_prezent.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_tort.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_duch.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_robot.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_gwiazda.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_moneta.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_serce.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_nowe.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_tarcza.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_korona.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_live.gif" alt="" width="56" height="56" loading="lazy"><img src="ruch/k_hot.gif" alt="" width="56" height="56" loading="lazy"></div></div>
+<img class="swiatlo" src="pokaz/paski/fala-fiolet.gif" alt="">
+</section>
 <section class="dwie">
 <div><h2>Pierwsze uruchomienie</h2><ol>
 <li>Otwórz pobrany plik Keel.exe.</li>
@@ -35,9 +46,9 @@
 <li>Program nie ma podpisu cyfrowego, więc Windows może pokazać ostrzeżenie. Pobieraj go tylko z tej strony.</li>
 <li>Nikomu nie podawaj tokenu bota.</li></ul></div>
 </section>
-<details><summary>Suma kontrolna pliku (SHA-256)</summary><code>e1354a9735e7bf83d6d3efb1d8e2ebc388132ebd97ebb7b6fe8db491a6dfa66e</code></details>
+<details><summary>Suma kontrolna pliku (SHA-256)</summary><code>a93972a3073902feea5b6b4d316f7effb019715f86440dca8ac7e8efe226f1eb</code></details>
 </main>
 <footer><a href="prywatnosc.html">Prywatność i cookies</a></footer>
-
+<script src="strona.js"></script>
 </body>
 </html>

@@ -374,7 +374,7 @@ async function ustawieniaWidok(main, c) {
     ...grupa('Status bota', wyborW('Dostępność', st, 'dostepnosc', [['online', 'Dostępny'], ['idle', 'Zaraz wracam'], ['dnd', 'Nie przeszkadzać'], ['invisible', 'Niewidoczny']], zmiana), wyborW('Rodzaj', st, 'typ', [['gra', 'Gra w'], ['slucha', 'Słucha'], ['oglada', 'Ogląda'], ['wlasny', 'Własny tekst']], zmiana)),
     pola(pole('Tekst statusu', linia(st, 'tekst', 120, zmiana), 'Widać go pod nazwą bota na wszystkich serwerach')),
     podpis('Profil bota'), h('div', { klasa: 'karta' }, h('div', { klasa: 'temat' }, h('div', { klasa: 'dwa' }, nazwa, btnN)), wiersz('Zdjęcie bota', h('div', {}, btnZ, plik), 'Discord pozwala na kilka zmian na godzinę'))),
-  h('div', { klasa: 'lewa' }, ...grupa('Wygląd panelu', wiersz('Kolor przycisków', akcenty), wiersz('Tło', wybierak('Tło', motyw.tlo, [['fale', 'Fale'], ['czyste', 'Gładkie']], (tlo) => ustawMotyw({ tlo }))), wiersz('Mniejsze odstępy', przelacznik('Mniejsze odstępy', motyw.gesto, (gesto) => ustawMotyw({ gesto })))),
+  h('div', { klasa: 'lewa' }, ...grupa('Wygląd panelu', wiersz('Kolor przycisków', akcenty), wiersz('Tło', wybierak('Tło', motyw.tlo, [['fale', 'Ruchome fale'], ['stoi', 'Nieruchome fale'], ['czyste', 'Gładkie']], (tlo) => ustawMotyw({ tlo }))), wiersz('Mniejsze odstępy', przelacznik('Mniejsze odstępy', motyw.gesto, (gesto) => ustawMotyw({ gesto })))),
     ...grupa('Kopia', wiersz('Dane tego serwera', h('a', { klasa: 'tekstowy srodek', href: `/api/${c.baza}/kopia`, download: '' }, 'Pobierz'), 'Kopia robi się też sama raz dziennie. Zawiera prywatne dane, nie wysyłaj jej nikomu')))));
 }
 
