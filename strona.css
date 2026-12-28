@@ -40,9 +40,7 @@ footer{max-width:1160px;margin:auto;padding:0 24px 48px;color:#b9b9c0;font-size:
 .rama img{position:absolute;inset:0;width:100%;height:100%}
 .krok{min-height:75vh;display:grid;align-content:center}.krok:first-child,.krok:last-child{min-height:100vh;min-height:100svh}
 .krok h2{font-size:30px;letter-spacing:-.01em}.krok p{color:#d6d6db}
-.tasmy{margin-inline:calc(50% - 50vw);padding:72px 0;overflow:hidden}
-.swiatlo{display:block;width:min(1112px,calc(100% - 48px));height:auto;margin:auto}
-.tasma{padding:34px 0;overflow:hidden}.tasma div{display:flex;gap:44px;width:max-content}.tasma img{width:56px;height:56px;flex:none}
+.swiatlo{display:block;width:min(1112px,calc(100% - 48px));height:auto;margin:72px auto}
 .dwie{padding-top:40px}
 
 /* ruch działa tylko ze skryptem; bez niego wszystko widać od razu */
@@ -55,7 +53,6 @@ footer{max-width:1160px;margin:auto;padding:0 24px 48px;color:#b9b9c0;font-size:
 .ruch [data-wjazd]{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity .8s,transform 1s cubic-bezier(.22,1,.36,1),filter .8s;transition-delay:calc(var(--n,0)*80ms)}
 .ruch [data-wjazd].jest{opacity:1;transform:none;filter:none}
 .ruch .swiatlo[data-wjazd]{clip-path:inset(0 50%);transform:none;filter:none;transition:clip-path 1.2s cubic-bezier(.22,1,.36,1),opacity .6s}.ruch .swiatlo.jest{clip-path:inset(0)}
-.ruch .tasma div{transform:translate3d(calc(var(--tasma,0)*-1px),0,0);will-change:transform}
 
 @media(max-width:900px){
 .ekrany{display:block}.scena{height:auto;padding:18px 24px 26px;margin-inline:-24px;background:linear-gradient(#0e0e10 88%,transparent)}
