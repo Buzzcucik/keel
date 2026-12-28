@@ -21,7 +21,6 @@ p{margin:0}
 .gl{background:#fff;color:#111113}.cichy{background:#34343a}
 .gl:hover,.cichy:hover{text-decoration:none;filter:brightness(.92)}
 .start .maly{font-size:15px;color:#b9b9c0}
-.dwie{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px 64px;padding:72px 0 48px}
 ol,ul{margin:0;padding-left:22px;display:grid;gap:10px;color:#d6d6db}
 details{border-top:1px solid rgba(255,255,255,.1);padding:20px 0 60px;color:#b9b9c0;font-size:15px}
 summary{cursor:pointer;min-height:32px}code{overflow-wrap:anywhere}
@@ -40,8 +39,6 @@ footer{max-width:1160px;margin:auto;padding:0 24px 48px;color:#b9b9c0;font-size:
 .rama img{position:absolute;inset:0;width:100%;height:100%}
 .krok{min-height:75vh;display:grid;align-content:center}.krok:first-child,.krok:last-child{min-height:100vh;min-height:100svh}
 .krok h2{font-size:30px;letter-spacing:-.01em}.krok p{color:#d6d6db}
-.swiatlo{display:block;width:min(1112px,calc(100% - 48px));height:auto;margin:72px auto}
-.dwie{padding-top:40px}
 
 /* ruch działa tylko ze skryptem; bez niego wszystko widać od razu */
 .rama img:not(.teraz){opacity:0}
@@ -52,7 +49,6 @@ footer{max-width:1160px;margin:auto;padding:0 24px 48px;color:#b9b9c0;font-size:
 .ruch .krok:not(.teraz) h2,.ruch .krok:not(.teraz) p{opacity:.3;transform:translateY(14px)}
 .ruch [data-wjazd]{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity .8s,transform 1s cubic-bezier(.22,1,.36,1),filter .8s;transition-delay:calc(var(--n,0)*80ms)}
 .ruch [data-wjazd].jest{opacity:1;transform:none;filter:none}
-.ruch .swiatlo[data-wjazd]{clip-path:inset(0 50%);transform:none;filter:none;transition:clip-path 1.2s cubic-bezier(.22,1,.36,1),opacity .6s}.ruch .swiatlo.jest{clip-path:inset(0)}
 
 @media(max-width:900px){
 .ekrany{display:block}.scena{height:auto;padding:18px 24px 26px;margin-inline:-24px;background:linear-gradient(#0e0e10 88%,transparent)}

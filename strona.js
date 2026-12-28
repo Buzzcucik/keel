@@ -4,7 +4,7 @@ const cicho = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ekrany = $$('.rama img'), kroki = $$('.krok'), rama = document.querySelector('.rama');
 if (!cicho) {
   d.classList.add('ruch');
-  for (const grupa of ['.start > *', '.swiatlo', '.dwie h2', '.dwie ol > li', '.dwie ul > li', 'details']) $$(grupa).forEach((e, n) => { e.dataset.wjazd = ''; e.style.setProperty('--n', n); });
+  for (const grupa of ['.start > *', 'details']) $$(grupa).forEach((e, n) => { e.dataset.wjazd = ''; e.style.setProperty('--n', n); });
 }
 const miedzy = (v) => Math.max(0, Math.min(1, v));
 let ktory = 0, czeka = false, ukryte = $$('[data-wjazd]');
