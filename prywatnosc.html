@@ -6,60 +6,48 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prywatność i cookies, Keel</title>
-<meta name="description" content="Co zapisuje strona i program Keel, gdzie to leży i jak to usunąć.">
-<meta name="theme-color" content="#0e0e10">
-<link rel="icon" href="ikona.svg" type="image/svg+xml">
-<link rel="stylesheet" href="fale.css">
-<link rel="stylesheet" href="strona.css">
+<meta name="description" content="Co zapisuje strona i panel Keel oraz jak to usunąć.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="ikona.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="strona.css?v=3">
 </head>
 <body class="spokojna">
-<div class="fale" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i></div></div>
-<header><a class="marka" href="./"><img src="ikona.svg" alt="" width="32" height="32">Keel</a></header>
+<header><a class="marka" href="./"><img src="ikona.svg?v=2" alt="" width="32" height="32">Keel</a></header>
 <main class="tekst">
 <h1>Prywatność i cookies</h1>
-<p>Stan na 28 grudnia 2026. Autor programu nie dostaje od Ciebie żadnych danych. Wszystko, co zapisuje Keel, leży na komputerze, na którym działa program.</p>
-
+<p>Stan na 30 grudnia 2026. Boty i panel działają na serwerze, którym zarządza Keel. Kto odpowiada za dane i jak się z nim skontaktować, podamy tu przed rozpoczęciem sprzedaży.</p>
 <h2>Ta strona</h2>
-<p>Keel nie ustawia tu plików cookies, nie liczy odwiedzin i nie wyświetla reklam. Stronę i plik do pobrania udostępnia GitHub, który widzi adres IP i może ustawić własne pliki cookies. Zasady opisuje <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub w swojej polityce prywatności</a>.</p>
-
-<h2>Co zapisuje przeglądarka lub okno programu</h2>
+<p>Keel nie ustawia tu plików cookies, nie liczy odwiedzin i nie wyświetla reklam. Stronę udostępnia GitHub, który widzi adres IP. Zasady opisuje <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub w swojej polityce prywatności</a>.</p>
+<h2>Cookies i pamięć przeglądarki</h2>
 <div class="tabela"><table>
 <thead><tr><th>Nazwa</th><th>Po co</th><th>Jak długo</th></tr></thead>
 <tbody>
-<tr><td>sesja (cookie w panelu)</td><td>Pamięta, że jesteś po zalogowaniu. Bez niego panel nie działa</td><td>12 godzin albo do wylogowania</td></tr>
+<tr><td>sesja (cookie w panelu)</td><td>Pamięta, że jesteś po zalogowaniu. Bez niego panel nie działa</td><td>12 godzin, a po zaznaczeniu „Zapamiętaj to urządzenie” 30 dni. Znika po wylogowaniu</td></tr>
 <tr><td>motyw (pamięć przeglądarki, panel i pokaz)</td><td>Pamięta wybrany wygląd panelu</td><td>Do wyczyszczenia danych przeglądarki</td></tr>
-<tr><td>keel (pamięć podręczna panelu)</td><td>Trzyma pliki wyglądu, bez Twoich danych</td><td>Do aktualizacji programu</td></tr>
+<tr><td>keel-styl-kanalow (pamięć przeglądarki, panel i pokaz)</td><td>Pamięta wybrany wzór nazw kanałów</td><td>Do wyczyszczenia danych przeglądarki</td></tr>
+<tr><td>keel-nowosci (pamięć przeglądarki, panel i pokaz)</td><td>Pamięta, które nowości są już przeczytane</td><td>Do wyczyszczenia danych przeglądarki</td></tr>
+<tr><td>keel (pamięć podręczna panelu)</td><td>Trzyma pliki wyglądu, bez Twoich danych</td><td>Do następnej aktualizacji</td></tr>
 </tbody></table></div>
 <p>To tylko rzeczy potrzebne do działania, bez śledzenia. Dlatego nie ma okienka z pytaniem o zgodę.</p>
-
-<h2>Co zapisuje program</h2>
+<h2>Co zapisujemy, gdy masz u nas bota</h2>
 <ul>
-<li>Token bota i ustawienia.</li>
-<li>Loginy oraz skróty haseł. Samego hasła program nie zapisuje.</li>
-<li>Czas i rodzaj urządzenia z 10 ostatnich logowań.</li>
-<li>Dane z serwerów Discorda potrzebne funkcjom: informacje o ticketach i oceny, ostrzeżenia i kary, punkty, sugestie, przypomnienia, udział w konkursach oraz dziennik działań.</li>
+<li>Login do panelu, skrót hasła oraz czas i rodzaj urządzenia z 10 ostatnich logowań.</li>
+<li>Token i ustawienia bota.</li>
+<li>Dane z Twojego serwera Discord potrzebne funkcjom: informacje o ticketach i oceny, ostrzeżenia i kary, punkty, sugestie, przypomnienia, udział w konkursach oraz dziennik działań.</li>
 <li>Dodane zdjęcia i kopie ustawień z ostatnich 14 dni.</li>
+<li>Kopie serwera: role, kanały, uprawnienia, role osób i ostatnie wiadomości z kanałów (treść, autor, data i nazwy załączników). Są zaszyfrowane. Zostaje 12 ostatnich, a kopia sprzed nagłego ubytku kanałów czeka, aż ją usuniesz. Zapis wiadomości wyłączysz w panelu.</li>
+<li>Logi serwera, jeśli je włączysz: treść usuniętych i zmienionych wiadomości, wejścia, zmiany ról i kary. Bot wysyła je na wybrany przez Ciebie kanał Discorda i nie zapisuje ich u siebie. Ostatnie wiadomości trzyma tylko w pamięci, najwyżej kilka godzin.</li>
+<li>Urodziny: dzień i miesiąc, jeśli ktoś sam je poda komendą. O rok bot nie pyta, a datę można usunąć.</li>
+<li>Tablica najlepszych wiadomości: bot kopiuje je na kanał wybrany na Discordzie. Skasowanie wiadomości usuwa ją też z tablicy.</li>
+<li>Lista zatrzymanych najazdów: nazwy kont i powód.</li>
 </ul>
-<p>Bot wymienia dane tylko z Discordem. Zapis zamkniętego ticketu trafia na wybrany przez Ciebie kanał logów na Discordzie.</p>
-
-<h2>Jak to jest chronione</h2>
-<ul>
-<li>Pliki z danymi szyfruje AES-256-GCM. Klucz zamyka system Windows i otwiera go tylko to samo konto na tym samym komputerze.</li>
-<li>Hasła chroni scrypt, a po kilku błędnych próbach logowanie się blokuje.</li>
-<li>Panel działa tylko na tym komputerze. Nigdy nie pokazuje zapisanego tokenu.</li>
-<li>Bot ma dostęp tylko do swojego folderu i nie może uruchamiać innych programów.</li>
-</ul>
-<p>Żadne zabezpieczenie nie jest całkowite. Wirus działający na Twoim koncie Windows może odczytać to, co Ty. Jeśli podejrzewasz wyciek, od razu kliknij Reset Token na stronie Discorda dla twórców.</p>
-<p>Kopia pobrana przyciskiem w panelu nie jest zaszyfrowana. Trzymaj ją w bezpiecznym miejscu. Po przejęciu komputera, zmianie konta Windows albo wymuszonej zmianie hasła przez administratora zaszyfrowanych plików może nie dać się otworzyć.</p>
-
-<h2>Jeśli prowadzisz bota na serwerze</h2>
-<p>To Ty decydujesz, jakie dane osób z serwera zbiera bot, więc to Ty za nie odpowiadasz. Powiedz im o tym i usuń ich dane, gdy o to poproszą.</p>
-
+<p>Asystent AI działa tylko wtedy, gdy go włączysz i podłączysz swój klucz. Bot wysyła wtedy treść ticketu i informacje, które wpiszesz w panelu, do firmy Groq w USA. Klucz trzymamy zaszyfrowany. Bot wymienia dane z Discordem. Zapis zamkniętego ticketu trafia na wybrany przez Ciebie kanał logów na Discordzie.</p>
+<h2>Kto to widzi</h2>
+<p>Do panelu bota wchodzi tylko jego właściciel. Dostęp ma też Keel, bo prowadzi serwer i pomaga w ustawieniach. Serwer udostępnia firma Oracle.</p>
+<h2>Osoby z Twojego serwera</h2>
+<p>To Ty decydujesz, które funkcje bota są włączone. Powiedz osobom na serwerze, że bot zapisuje ich dane.</p>
 <h2>Usunięcie danych</h2>
-<p>Zakończ program i usuń folder <code>%LOCALAPPDATA%\Keel</code>. Znikną wszystkie dane razem z kluczem. Wiadomości wysłane na Discorda usuwa się na Discordzie.</p>
-
-<h2>Pytania i zgłoszenia błędów</h2>
-<p>Napisz w zakładce <a id="zgloszenia" href="https://github.com/Buzzcucik/keel/issues">Issues na GitHubie</a>. To miejsce publiczne, więc nie wklejaj tam tokenu ani haseł.</p>
+<p>Napisz do nas, a usuniemy konto, ustawienia i dane bota. Kopie znikają najpóźniej po 14 dniach. Wiadomości wysłane na Discorda usuwa się na Discordzie. Możesz też poprosić o wgląd w swoje dane albo ich poprawienie i złożyć skargę do Prezesa UODO.</p>
 </main>
 <footer><a href="./">Strona główna</a></footer>
 </body>

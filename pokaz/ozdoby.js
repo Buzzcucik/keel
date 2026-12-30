@@ -1,5 +1,6 @@
 // Świecące paski, szablony, wybór koloru i daty. Wszystko w wyglądzie panelu, bez okienek przeglądarki.
 import { h, ico } from './elementy.js';
+import { tytulW } from './nazwy.js';
 import { dymek, okno } from './ruch.js';
 
 export const PASKI = [['neon', 'Neon'], ['fala', 'Fala'], ['puls', 'Puls'], ['kropki', 'Kropki'], ['iskry', 'Iskry'], ['serca', 'Serca'], ['strzalki', 'Strzałki']];
@@ -62,16 +63,36 @@ export function poleDaty(nazwa, x, k, zmiana) {
   return b;
 }
 
+// ---------- gotowe style: zmieniają sam wygląd, tekst zostaje ----------
+const p = (x = {}) => ({ pasek: '', gdzie: 'tytul', ikona: false, data: false, bezKoloru: false, stopka: '', litery: '', duzy: false, ...x });
+const styl = (nazwa, kolor, x) => { const { ikona, data, stopka, ...ozdoby } = p(x); return { nazwa, kolor, ozdoby }; };
+export const STYLE = [
+  styl('Elegancki', '#3a3c43', { litery: 'pismo', duzy: true }),
+  styl('Nowoczesny', '#e8edf7', { litery: 'gruby', duzy: true }),
+  styl('Delikatny', '#9cc2ea', { litery: 'male', duzy: true }),
+  styl('Świecący', '#915fff', { litery: 'gruby', duzy: true, pasek: 'neon-fiolet' }),
+  styl('Złoty', '#ffb92d', { litery: 'pismo', duzy: true, pasek: 'puls-zloty' }),
+  styl('Prosty', '#5865f2', {}),
+];
+const miniatura = (tytul, kolor, o) => h('span', { klasa: 'miniatura-w', styl: { borderLeftColor: kolor } }, h('span', {}, tytulW(tytul, o.litery)), o.pasek && pasek(o.pasek), h('i'), h('i'));
+const bezEmotek = (t) => String(t ?? '').replace(/:\w{2,32}:\s*/g, '').trim();
+export function wybierzStyl(x, wybrany) {
+  const t = bezEmotek(x.tytul).slice(0, 24) || 'Tytuł';
+  const zamknij = okno('Styl wiadomości', h('div', { klasa: 'banery' }, STYLE.map((s) => h('button', { type: 'button', onclick: () => { zamknij(); wybrany(structuredClone(s)); } }, miniatura(t, s.kolor, s.ozdoby), s.nazwa))));
+}
+
 // ---------- szablony ogłoszeń ----------
-const p = (pasek_, x = {}) => ({ pasek: pasek_, gdzie: 'tytul', ikona: false, data: false, bezKoloru: false, stopka: '', ...x });
 export const SZABLONY = [
-  { nazwa: 'Aktualizacja', kolor: '#915fff', baner: 'zorza.gif', tytul: ':k_rakieta: Nowa aktualizacja', tresc: 'Hej! Mamy dla was sporo nowości. :k_ogien:\n\n### :k_nowe: Dodane\n- :k_tak: Pierwsza nowość\n- :k_tak: Druga nowość\n--- kropki fiolet ---\n### :k_zebatka: Poprawione\n- Pierwsza poprawka\n- Druga poprawka', ozdoby: p('neon-fiolet', { data: true }) },
-  { nazwa: 'Wydarzenie', kolor: '#ffb92d', baner: 'neon.gif', tytul: ':k_impreza: Wydarzenie na serwerze', tresc: 'Zapraszamy wszystkich na wspólną zabawę!\n\n:k_kalendarz: **Kiedy:** sobota, 18:00\n:k_dom: **Gdzie:** kanał głosowy\n:k_prezent: **Nagrody:** ranga na miesiąc\n--- iskry zloty ---\nDo zobaczenia! :k_konfetti:', ozdoby: p('puls-zloty') },
-  { nazwa: 'Promocja', kolor: '#ff55a5', baner: 'malina.webp', tytul: ':k_hot: Promocja w sklepie', tresc: 'Tylko przez weekend wszystko taniej! :k_moneta:\n\n:k_vip: Ranga VIP **-30%**\n:k_diament: Ranga Premium **-40%**\n--- strzalki roz ---\n:k_zegar: Promocja kończy się w niedzielę o 22:00', ozdoby: p('neon-roz') },
-  { nazwa: 'Regulamin', kolor: '#4696ff', baner: 'granat.webp', tytul: ':k_tarcza: Regulamin', tresc: 'Będąc na serwerze, zgadzasz się na te zasady.\n\n**1.** Szanuj innych\n**2.** Nie spamuj i nie reklamuj\n**3.** Pisz na właściwych kanałach\n**4.** Nie podawaj nikomu haseł\n--- fala niebieski ---\n:k_mlotek: Za łamanie zasad grozi wyciszenie albo ban', ozdoby: p('neon-niebieski') },
-  { nazwa: 'Rekrutacja', kolor: '#2ddc7d', baner: 'zielen.webp', tytul: ':k_lupa: Szukamy ekipy', tresc: 'Chcesz pomagać na serwerze? Dołącz do nas! :k_wspolpraca:\n\n### Czego oczekujemy\n- Aktywności i kultury\n- Mikrofonu\n--- kropki zielony ---\n:k_ticket: Zgłoś się przez ticket', ozdoby: p('puls-zielony') },
-  { nazwa: 'Konserwacja', kolor: '#ff4b50', baner: 'kosmos.gif', tytul: ':k_zgloszenie: Przerwa techniczna', tresc: 'Serwer będzie chwilowo niedostępny. :k_laduje:\n\n:k_zegar: **Od:** 20:00\n:k_zegar: **Do:** około 21:00\n--- neon czerwony ---\nPrzepraszamy za utrudnienia. :k_serce:', ozdoby: p('neon-czerwony') },
+  { nazwa: 'Regulamin elegancki', kolor: '#3a3c43', tytul: ':k_b_lista: REGULAMIN SERWERA', tresc: '- **Szanuj innych i nie obrażaj.**\n- **Nie używaj wulgarnych słów.**\n- **Nie spamuj i nie zaśmiecaj czatu.**\n- **Nie wysyłaj treści 18+.**\n- **Nie reklamuj innych serwerów.**\n- **Nie podawaj danych innych osób.**\n- **Nie oznaczaj administracji bez powodu.**\n- **Nie wykorzystuj błędów serwera.**\n\nBędąc na serwerze, akceptujesz te zasady. Za ich łamanie grozi kara.', ozdoby: p({ litery: 'pismo', duzy: true, stopka: '*Zarząd serwera*' }) },
+  { nazwa: 'Regulamin z działami', kolor: '#e8edf7', tytul: ':k_b_tarcza: Regulamin serwera', tresc: 'Przeczytaj, zanim zaczniesz pisać.\n---\n### :k_b_czat: Czat\n- Szanuj innych i nie obrażaj\n- Nie spamuj i nie reklamuj\n- Pisz na właściwych kanałach\n---\n### :k_b_glos: Kanały głosowe\n- Nie krzycz i nie puszczaj głośnych dźwięków\n- Nie nagrywaj innych bez zgody\n---\n### :k_b_ticket: Tickety\n- Pisz konkretnie, w czym pomóc\n- Nie otwieraj kilku ticketów naraz\n---\n### :k_mlotek: Kary\nOstrzeżenie, potem wyciszenie, na końcu ban.', ozdoby: p({ litery: 'gruby', duzy: true }) },
+  { nazwa: 'Regulamin krótki', kolor: '#9cc2ea', tytul: 'Zasady serwera', tresc: '**1.** Szanuj innych\n**2.** Nie spamuj i nie reklamuj\n**3.** Pisz na właściwych kanałach\n**4.** Nie podawaj nikomu haseł\n\n> Coś się dzieje? Otwórz ticket.', ozdoby: p({ litery: 'male', duzy: true }) },
+  { nazwa: 'Ogłoszenie', kolor: '#e8edf7', tytul: ':k_b_megafon: Ważne ogłoszenie', tresc: 'Napisz w jednym zdaniu, co się zmienia.\n\n### Co to znaczy dla Ciebie\n- Pierwsza rzecz\n- Druga rzecz\n\n> Masz pytania? Otwórz ticket.', ozdoby: p({ litery: 'gruby', duzy: true, data: true }) },
+  { nazwa: 'Aktualizacja', kolor: '#915fff', baner: 'zorza.gif', tytul: ':k_rakieta: Nowa aktualizacja', tresc: 'Hej! Mamy dla was kilka nowości.\n\n### :k_b_plus: Dodane\n- Pierwsza nowość\n- Druga nowość\n---\n### :k_b_ustawienia: Poprawione\n- Pierwsza poprawka\n- Druga poprawka', ozdoby: p({ litery: 'gruby', duzy: true, data: true }) },
+  { nazwa: 'Wydarzenie', kolor: '#ffb92d', baner: 'neon.gif', tytul: ':k_impreza: Wydarzenie na serwerze', tresc: 'Zapraszamy wszystkich na wspólną zabawę!\n\n:k_b_kalendarz: **Kiedy:** sobota, 18:00\n:k_b_dom: **Gdzie:** kanał głosowy\n:k_b_prezent: **Nagrody:** ranga na miesiąc\n\nDo zobaczenia!', ozdoby: p({ litery: 'pismo', duzy: true, pasek: 'puls-zloty' }) },
+  { nazwa: 'Promocja', kolor: '#ff55a5', baner: 'malina.webp', tytul: ':k_hot: Promocja w sklepie', tresc: 'Tylko przez weekend wszystko taniej!\n\n:k_vip: Ranga VIP **-30%**\n:k_diament: Ranga Premium **-40%**\n---\n:k_b_zegar: Koniec promocji: niedziela, 22:00', ozdoby: p({ litery: 'gruby', duzy: true, pasek: 'neon-roz' }) },
+  { nazwa: 'Rekrutacja', kolor: '#2ddc7d', baner: 'zielen.webp', tytul: ':k_b_osoby: Szukamy ekipy', tresc: 'Chcesz pomagać na serwerze? Dołącz do nas!\n\n### Czego oczekujemy\n- Aktywności i kultury\n- Działającego mikrofonu\n\n> Zgłoś się przez ticket.', ozdoby: p({ litery: 'gruby', duzy: true }) },
+  { nazwa: 'Przerwa techniczna', kolor: '#ff4b50', tytul: ':k_zgloszenie: Przerwa techniczna', tresc: 'Serwer będzie chwilowo niedostępny.\n\n:k_b_zegar: **Od:** 20:00\n:k_b_zegar: **Do:** około 21:00\n\nPrzepraszamy za utrudnienia.', ozdoby: p({ litery: 'gruby', duzy: true, data: true }) },
 ];
 export function wybierzSzablon(wybrany) {
-  const zamknij = okno('Szablony', h('div', { klasa: 'banery szablony' }, SZABLONY.map((s) => h('button', { type: 'button', onclick: () => { zamknij(); wybrany(structuredClone(s)); } }, h('img', { src: `gotowe/${s.baner}`, alt: '' }), h('img', { klasa: 'pasek', src: `paski/${s.ozdoby.pasek}.gif`, alt: '' }), s.nazwa))));
+  const zamknij = okno('Szablony', h('div', { klasa: 'banery szablony' }, SZABLONY.map((s) => h('button', { type: 'button', onclick: () => { zamknij(); wybrany(structuredClone(s)); } }, s.baner ? h('img', { src: `gotowe/${s.baner}`, alt: '' }) : miniatura(bezEmotek(s.tytul), s.kolor, s.ozdoby), s.nazwa))));
 }

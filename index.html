@@ -5,32 +5,116 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keel</title>
-<meta name="description" content="Program na Windows do prowadzenia własnego bota Discorda.">
-<meta name="theme-color" content="#0e0e10">
-<link rel="icon" href="ikona.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="ikona-180.png">
-<link rel="stylesheet" href="fale.css">
-<link rel="stylesheet" href="strona.css">
+<title>Keel, bot na Twój serwer Discord</title>
+<meta name="description" content="Bot na Twój serwer Discord razem z panelem do ustawiania wszystkiego: tickety, role, powitania, moderacja i ogłoszenia.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="ikona.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona-180.png?v=2">
+<link rel="stylesheet" href="strona.css?v=3">
 </head>
 <body>
-<div class="fale" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="postep" aria-hidden="true"></div>
-<header><span class="marka"><img src="ikona.svg" alt="" width="32" height="32">Keel</span><a href="https://github.com/Buzzcucik/keel">GitHub</a></header>
+<header><span class="marka"><img src="ikona.svg?v=2" alt="" width="32" height="32">Keel</span><nav><a href="#pakiety">Pakiety</a><a href="pokaz/">Pokaz</a></nav></header>
 <main>
 <section class="start">
-<h1>Bot Discorda z własnym panelem</h1>
-<p>Tickety, moderacja, role, powitania i ogłoszenia. Bot działa na Twoim komputerze, a dane zostają u Ciebie.</p>
-<div class="przyciski"><a class="gl" href="Keel.exe" download>Pobierz na Windows</a><a class="cichy" href="pokaz/">Zobacz pokaz</a></div>
-<p class="maly">Windows 10 lub 11, 64-bitowy. 39 MB.</p>
+<div>
+<h1>Bot, który ogarnia Twój serwer Discord</h1>
+<p>Twój własny bot, z Twoją nazwą i zdjęciem. Sam postawi kanały i role, ochroni serwer i zajmie się zgłoszeniami. Wszystko ustawiasz w panelu, bez programowania.</p>
+<div class="przyciski"><a class="gl" href="#pakiety">Wybierz pakiet</a><a class="cichy" href="pokaz/">Wypróbuj panel</a></div>
+<p class="maly">Bot od 29 zł, płacisz raz. Hosting 15 zł miesięcznie, pierwszy miesiąc za darmo. Anulujesz w każdej chwili.</p>
+</div>
+<div class="ticket szklo" role="img" aria-label="Przykładowy ticket: Kuba pyta o rangę VIP, a bot od razu odpowiada">
+<p class="kanal"># pomoc-0042 <span>Przykład</span></p>
+<div class="wiad"><i class="kto">K</i><div><b>Kuba</b><p>Hej, ile kosztuje VIP i kiedy wejdzie?</p></div></div>
+<div class="wiad"><img src="ikona.svg?v=2" alt="" width="40" height="40"><div><b>Twój bot <span>BOT</span></b><p>VIP kosztuje 20 zł na miesiąc. Płacisz w sklepie na stronie serwera, a ranga wchodzi do 10 minut.</p><small>Odpowiedź AI, może się mylić. Ekipa też widzi ten ticket.</small><em>Wolę człowieka</em></div></div>
+</div>
 </section>
 <section class="ekrany" aria-label="Ekrany panelu">
-<div class="scena"><div class="rama"><img src="ekran-przeglad.png" width="1440" height="900" alt="Panel Keel: przegląd serwera z ticketami i listą funkcji" class="teraz"><img src="ekran-tickety.png" width="1440" height="900" alt="Panel Keel: ustawienia ticketów z podglądem wiadomości"><img src="ekran-ogloszenia.png" width="1440" height="900" alt="Panel Keel: edytor ogłoszenia z podglądem"><img src="ekran-emotki.png" width="1440" height="900" alt="Panel Keel: lista animowanych emotek"></div></div>
-<div class="kroki"><div class="krok teraz"><h2>Przegląd</h2><p>Od razu widzisz, kto czeka na odpowiedź i co działo się na serwerze.</p></div><div class="krok"><h2>Tickety</h2><p>Każdy temat ma swoją ikonę, kolor i pytania. Rozmowa otwiera się na prywatnym kanale.</p></div><div class="krok"><h2>Ogłoszenia</h2><p>Wybierasz szablon, dodajesz zdjęcie i świecący pasek, a bot wysyła wiadomość o ustalonej porze.</p></div><div class="krok"><h2>Emotki</h2><p>75 animowanych ikon i Twoje własne, do użycia w każdej wiadomości.</p></div></div>
+<div class="scena"><div class="rama"><img src="ekran-przeglad.png?v=3" width="1440" height="900" alt="Panel Keel: przegląd serwera z ticketami i listą funkcji" class="teraz"><img src="ekran-tickety.png?v=3" width="1440" height="900" alt="Panel Keel: ustawienia ticketów z podglądem wiadomości"><img src="ekran-ai.png?v=3" width="1440" height="900" alt="Panel Keel: asystent AI z informacjami o serwerze i próbną rozmową"><img src="ekran-ogloszenia.png?v=3" width="1440" height="900" alt="Panel Keel: edytor ogłoszenia z podglądem"><img src="ekran-emotki.png?v=3" width="1440" height="900" alt="Panel Keel: lista animowanych emotek"></div></div>
+<div class="kroki"><div class="krok teraz"><h2>Wiesz, kto czeka na odpowiedź</h2><p>Otwarte tickety, czas odpowiedzi i oceny masz na jednym ekranie. Nikt nie ginie w wiadomościach prywatnych.</p></div><div class="krok"><h2>Zgłoszenia same się układają</h2><p>Osoba wybiera temat i odpowiada na Twoje pytania. Obsługa dostaje gotowy opis na prywatnym kanale.</p></div><div class="krok"><h2>Na proste pytania odpowiada AI</h2><p>Wpisujesz, co ma wiedzieć o serwerze. Czego nie wie, zostawia ekipie. Jest w pakiecie Plus i działa na Twoim kluczu.</p></div><div class="krok"><h2>Ogłoszenia, które widać</h2><p>Szablon, baner i świecący pasek zamiast zwykłego tekstu. Ustawiasz porę, a bot wysyła sam.</p></div><div class="krok"><h2>Serwer wygląda jak Twój</h2><p>Ponad 100 emotek w każdym pakiecie, własne ikony, kolory i zdjęcia w każdej wiadomości bota.</p></div></div>
 </section>
-<details><summary>Suma kontrolna pliku (SHA-256)</summary><code>1a5069c9472d9e249721bada4eb8f29b127831f65eeb1730aef3275205203453</code></details>
+<section class="porownanie">
+<h2>Co się zmienia na serwerze</h2>
+<div class="tabela szklo"><table>
+<thead><tr><th></th><th>Bez bota</th><th>Z Keel</th></tr></thead>
+<tbody>
+<tr><th>Nowy serwer</th><td>Kanały, role i uprawnienia układasz ręcznie</td><td>Wybierasz gotowy zestaw, a bot stawia cały serwer</td></tr>
+<tr><th>Oszustwa</th><td>Fałszywy link wisi, aż ktoś go kliknie</td><td>Bot usuwa rozpoznane fałszywe linki i wycisza konto</td></tr>
+<tr><th>Prośby o pomoc</th><td>Giną na czacie i w prywatnych wiadomościach</td><td>Każda ma swój kanał, temat i zapis</td></tr>
+<tr><th>Nowe osoby</th><td>Wchodzą i nie wiedzą, od czego zacząć</td><td>Dostają powitanie i same wybierają role</td></tr>
+<tr><th>Spam i wyzwiska</th><td>Wiszą, dopóki ktoś z obsługi nie zauważy</td><td>Znikają same, a kara trafia do historii</td></tr>
+<tr><th>Ogłoszenia</th><td>Musisz pamiętać i pisać ręcznie</td><td>Wychodzą o ustalonej porze, także co tydzień</td></tr>
+</tbody></table></div>
+</section>
+<section class="oferta" id="pakiety">
+<h2>Wybierz pakiet</h2>
+<p class="wstep">Start wystarczy na zwykły serwer. Plus ma dodatkowo asystenta AI, wszystkie emotki, funkcje do Robloxa i Minecrafta oraz szybszą pomoc.</p>
+<div class="pakiety">
+<article class="szklo">
+<h3>Start</h3>
+<p>Cały bot na zwykły serwer Discord.</p>
+<p class="cena">29 zł <small>jednorazowo</small></p>
+<p class="hosting"><b>1. miesiąc hostingu za darmo</b>Potem 15 zł miesięcznie, anulujesz w każdej chwili</p>
+<ul><li>Twój bot: własna nazwa, zdjęcie i kolory</li><li>Tickety, ogłoszenia, powitania i role</li><li>Ochrona, zwykła weryfikacja i kopie zapasowe</li><li>15 gotowych zestawów serwera</li><li>118 emotek</li><li>Pomoc na Discordzie</li><li class="brak">Bez asystenta AI</li><li class="brak">Bez weryfikacji przez Robloxa</li><li class="brak">Bez mapy na żywo i funkcji do Minecrafta</li><li class="brak">Bez emotek z logo, do gier i do sklepu</li></ul>
+<a class="cichy" href="#zamowienie" data-pakiet="Start">Wybieram Start</a>
+</article>
+<article class="polecany szklo">
+<h3>Plus <span>Polecamy</span></h3>
+<p>Wszystkie funkcje i wszystkie emotki.</p>
+<p class="cena">50 zł <small>jednorazowo</small></p>
+<p class="hosting"><b>1. miesiąc hostingu za darmo</b>Potem 15 zł miesięcznie, anulujesz w każdej chwili</p>
+<ul><li>Wszystko z pakietu Start</li><li>Wszystkie 260 emotek, także loga gier, płatności i serwisów</li><li>Asystent AI, który odpowiada w ticketach</li><li>Weryfikacja przez grę w Robloxie</li><li>Mapa na żywo z Minecrafta lub Robloxa</li><li>Zestaw serwera dla Minecrafta</li><li>Szybsza pomoc: odpisujemy Ci przed pakietem Start</li></ul>
+<a class="gl" href="#zamowienie" data-pakiet="Plus">Wybieram Plus</a>
+</article>
+<article class="szklo">
+<h3>Indywidualny</h3>
+<p>Pakiet Plus i to, co zrobimy specjalnie dla Ciebie.</p>
+<p class="cena">od 50 zł <small>jednorazowo</small></p>
+<p class="hosting"><b>1. miesiąc hostingu za darmo</b>Potem 15 zł miesięcznie, anulujesz w każdej chwili</p>
+<p class="przyklady">Na przykład:</p>
+<ul><li>Ustawimy cały serwer za Ciebie</li><li>Napiszemy komendę lub grę według Twojego pomysłu</li><li>Połączymy bota z Twoją stroną lub sklepem</li><li>Zrobimy emotki, banery i ikony w Twoim stylu</li><li>Dodamy nowy ekran do panelu</li></ul>
+<a class="cichy" href="#zamowienie" data-pakiet="Indywidualny">Poproś o wycenę</a>
+</article>
+</div>
+</section>
+<section class="porownanie ceny">
+<h2>Ile kosztuje bot co miesiąc</h2>
+<div class="tabela szklo"><table>
+<thead><tr><th></th><th>Za miesiąc</th><th>Własna nazwa i zdjęcie bota</th></tr></thead>
+<tbody>
+<tr class="nasz"><th>Keel</th><td>15 zł</td><td>Tak, w każdym pakiecie</td></tr>
+<tr><th>Xenon Plus</th><td>około 46 zł</td><td>Tak</td></tr>
+<tr><th>MEE6 Premium</th><td>około 50 zł</td><td>Tylko przy płatności za rok lub na stałe</td></tr>
+<tr><th>BotGhost</th><td>około 52 zł</td><td>Tak</td></tr>
+</tbody></table></div>
+<p class="zrodlo">W Keel dochodzi jednorazowa opłata za bota, od 29 zł. Ceny innych botów przy płatności co miesiąc, z ich oficjalnych stron z 29 grudnia 2026, przeliczone z dolarów po kursie 4,14 zł. Boty różnią się funkcjami, a przy płatności za rok bywają tańsze.</p>
+</section>
+<section class="pytania">
+<h2>Zanim zamówisz</h2>
+<div class="szklo">
+<details><summary>Czym różni się Start od Plus?</summary><p>Plus ma asystenta AI, weryfikację przez grę w Robloxie, mapę na żywo, zestaw serwera dla Minecrafta i 260 emotek zamiast 118. Tylko w Plusie są loga gier, płatności i serwisów oraz emotki do gier i sklepu. Na wiadomości od osób z pakietem Plus odpisujemy też w pierwszej kolejności. Reszta bota jest taka sama.</p></details>
+<details><summary>Czy muszę umieć programować?</summary><p>Nie. Wszystko ustawiasz przełącznikami i polami w panelu, a obok od razu widzisz podgląd wiadomości.</p></details>
+<details><summary>Czy mój komputer musi być włączony?</summary><p>Nie. Bot działa na naszym serwerze. Do panelu wchodzisz przez przeglądarkę, także na telefonie.</p></details>
+<details><summary>Za co płacę po pierwszym miesiącu?</summary><p>Za hosting, czyli za to, że bot i panel działają na naszym serwerze. Za bota płacisz raz. Pierwszy miesiąc hostingu jest za darmo, a kolejne kosztują 15 zł miesięcznie.</p></details>
+<details><summary>Czy mogę zrezygnować?</summary><p>Tak, w każdej chwili. Piszesz do nas i nie płacisz za następny miesiąc. Bot działa do końca opłaconego miesiąca, a kanały i role zostają na Twoim serwerze.</p></details>
+<details><summary>Czy bot będzie wyglądał jak mój?</summary><p>Tak, to Twój bot, a nie jeden wspólny dla wszystkich. Zmieniasz jego nazwę, zdjęcie, kolory, banery i treść każdej wiadomości.</p></details>
+<details><summary>Kto ma dostęp do panelu?</summary><p>Ty, przez własny login i hasło. Inni klienci nie widzą Twojego bota. My mamy dostęp, żeby prowadzić serwer i pomagać.</p></details>
+<details><summary>Jak działa asystent AI?</summary><p>Wpisujesz w panelu informacje o swoim serwerze, a AI odpowiada na ich podstawie w ticketach. Gdy czegoś nie wie albo odezwie się ktoś z ekipy, przestaje pisać. Potrzebujesz własnego klucza z Groq. Darmowe konto ma dzienny limit odpowiedzi i jest dla osób od 18 lat. Instrukcja jest w panelu.</p></details>
+<details><summary>Czego nie ma w panelu, a jest mi potrzebne?</summary><p>Opisz to przy zamówieniu pakietu Indywidualnego. Powiemy, czy da się to zrobić i ile kosztuje. Cena zależy od tego, ile jest pracy, i znasz ją przed zamówieniem.</p></details>
+</div>
+</section>
+<section class="zamowienie" id="zamowienie">
+<div class="szklo">
+<h2>Zamów w jednej wiadomości</h2>
+<p>Skopiuj gotowy tekst, dopisz nazwę serwera i wyślij do nas na Discordzie.</p>
+<div class="wiadomosc"><p id="tresc">Cześć! Chcę zamówić pakiet Plus. Mój serwer to: </p><button class="gl" type="button" id="kopiuj">Kopiuj wiadomość</button></div>
+<p class="kontakt">Kontakt na Discordzie pojawi się tu wkrótce.</p>
+<ol class="dalej"><li>Odpisujemy i ustalamy szczegóły.</li><li>Dostajesz link do dodania bota i login do panelu.</li><li>Ustawiasz bota pod siebie.</li></ol>
+</div>
+</section>
 </main>
+<div class="pasek-zakupu" aria-hidden="true" inert><span>Pierwszy miesiąc hostingu za darmo, anulujesz kiedy chcesz</span><a class="gl" href="#pakiety">Wybierz pakiet</a></div>
 <footer><a href="prywatnosc.html">Prywatność i cookies</a></footer>
-<script src="strona.js"></script>
+<script src="strona.js?v=3"></script>
 </body>
 </html>

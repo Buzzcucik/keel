@@ -1,28 +1,33 @@
 // Emotki w panelu: wybierak, pola z formatowaniem i podgląd tekstu tak, jak pokaże go Discord.
-import { api, h, ico, powiedz, zajety } from './elementy.js';
+import { api, h, ico, powiedz, stan, zajety, zZapasu } from './elementy.js';
 import { paskaZLinii, pasek, wybierzPasek } from './ozdoby.js';
-import { okno, zapytaj } from './ruch.js';
+import { dymek, okno, zapytaj } from './ruch.js';
+import { znakPlus } from './wlacznik.js';
 
 export const zbior = { ikony: [], wlasne: [], serwer: [] };
+export const miejsca = { kanaly: [], role: [] }; // do wstawiania kanałów i ról w tekst
 let baza = '';
-export async function wczytajEmotki(b) { baza = b; Object.assign(zbior, { ikony: [], wlasne: [], serwer: [] }, await api(`${b}/emotki`).catch(() => ({}))); }
+export async function wczytajEmotki(b) { baza = b; Object.assign(zbior, { ikony: [], wlasne: [], serwer: [] }, await zZapasu(`${b}/emotki`).catch(() => ({}))); }
 const znajdz = (n) => (n.startsWith('k_') ? zbior.ikony : [...zbior.serwer, ...zbior.wlasne]).find((e) => e.nazwa === n);
 export const obrazek = (e, klasa = 'emo') => h('img', { klasa, src: e.url, alt: `:${e.nazwa}:`, draggable: 'false', loading: 'lazy' });
+export const klodkaE = () => h('i', { klasa: 'klodka-e' }, ico('klodka', 14));
+export const nieWPakiecie = () => powiedz(stan.pakiet === 'wlasny' ? 'Tej emotki nie ma w Twoim pakiecie' : 'Ta emotka jest w pakiecie Plus', true);
 export function znak(v) { // :nazwa: albo zwykła emotka
   const e = znajdz(/^:(\w+):$/.exec(v ?? '')?.[1] ?? '');
   return e ? obrazek(e) : v;
 }
 
 // ---------- tekst jak na Discordzie ----------
-const WZORY = /\*\*(.+?)\*\*|__(.+?)__|~~(.+?)~~|\|\|(.+?)\|\||`(.+?)`|\*(.+?)\*|\b_(.+?)_\b|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|<a?:(\w+):(\d+)>|:(\w{2,32}):|(https?:\/\/\S+)|(@everyone|@here)/;
+const WZORY = /\*\*(.+?)\*\*|__(.+?)__|~~(.+?)~~|\|\|(.+?)\|\||`(.+?)`|\*(.+?)\*|\b_(.+?)_\b|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|<a?:(\w+):(\d+)>|<(#|@&)(\d+)>|:(\w{2,32}):|(https?:\/\/\S+)|(@everyone|@here)/;
 export function wiersz(t) {
   const w = [];
   for (let r = t; r;) {
     const m = WZORY.exec(r);
     if (!m) { w.push(r); break; }
     if (m.index) w.push(r.slice(0, m.index));
-    const [c, b, u, s, sp, kod, i1, i2, ln, , en, , ne, url, ping] = m;
-    w.push(b ? h('b', {}, wiersz(b)) : u ? h('u', {}, wiersz(u)) : s ? h('s', {}, wiersz(s)) : sp ? h('span', { klasa: 'spoiler' }, wiersz(sp)) : kod ? h('code', {}, kod) : i1 || i2 ? h('em', {}, wiersz(i1 || i2)) : ln ? h('span', { klasa: 'dlink' }, wiersz(ln)) : url ? h('span', { klasa: 'dlink' }, url) : ping ? h('span', { klasa: 'wzmianka' }, ping) : znajdz(en ?? ne) ? obrazek(znajdz(en ?? ne)) : c);
+    const [c, b, u, s, sp, kod, i1, i2, ln, , en, , mz, mid, ne, url, ping] = m;
+    const cel = mid && miejsca[mz === '#' ? 'kanaly' : 'role'].find((x) => x.id === mid);
+    w.push(b ? h('b', {}, wiersz(b)) : u ? h('u', {}, wiersz(u)) : s ? h('s', {}, wiersz(s)) : sp ? h('span', { klasa: 'spoiler' }, wiersz(sp)) : kod ? h('code', {}, kod) : i1 || i2 ? h('em', {}, wiersz(i1 || i2)) : ln ? h('span', { klasa: 'dlink' }, wiersz(ln)) : url ? h('span', { klasa: 'dlink' }, url) : ping ? h('span', { klasa: 'wzmianka' }, ping) : mid ? h('span', { klasa: 'wzmianka' }, cel ? (mz === '#' ? '# ' : '@') + cel.nazwa : mz === '#' ? '# nieznany' : '@nieznana') : znajdz(en ?? ne) ? obrazek(znajdz(en ?? ne)) : c);
     r = r.slice(m.index + c.length);
   }
   return w;
@@ -56,13 +61,14 @@ export function wybierzEmotke(przy, wstaw, brak) {
   function rysuj() {
     const q = szukaj.value.trim().toLowerCase();
     const pasuje = (e) => !q || `${e.nazwa ?? ''} ${e.szukaj ?? ''}`.toLowerCase().includes(q);
-    const dzial = (n, l) => l.length && [h('h3', {}, n), h('div', { klasa: 'siatka' }, l)];
-    const obr = (l) => l.filter(pasuje).map((e) => btn(`:${e.nazwa}:`, `:${e.nazwa}:`, obrazek(e)));
-    const w = [dzial('Twoje', obr(zbior.wlasne)), dzial('Z serwera', obr(zbior.serwer)), dzial('Ikony Keel', obr(zbior.ikony)), dzial('Zwykłe', ZWYKLE.filter(pasuje).map((e) => btn(e.znak, e.szukaj, e.znak)))].flat(2).filter(Boolean);
+    const dzial = (n, l) => l.length && [h('h3', {}, n, l[0].classList.contains('zamknieta') && znakPlus()), h('div', { klasa: 'siatka' }, l)];
+    const obr = (l) => l.filter(pasuje).map((e) => (e.plus ? h('button', { type: 'button', klasa: 'zamknieta', 'aria-label': `:${e.nazwa}:, nie ma w pakiecie`, onclick: nieWPakiecie, onpointerenter: () => { napis.textContent = 'Nie ma w pakiecie'; } }, obrazek(e), klodkaE()) : btn(`:${e.nazwa}:`, `:${e.nazwa}:`, obrazek(e))));
+    const wDzialach = (plus) => (zbior.dzialy ?? []).map((d) => dzial(d, obr(zbior.ikony.filter((e) => e.dzial === d && Boolean(e.plus) === plus))));
+    const w = [dzial('Twoje', obr(zbior.wlasne)), dzial('Z serwera', obr(zbior.serwer)), ...wDzialach(false), dzial('Święta i inne', obr(zbior.ikony.filter((e) => !e.biala && !e.dzial))), dzial('Białe', obr(zbior.ikony.filter((e) => e.biala))), dzial('Zwykłe', ZWYKLE.filter(pasuje).map((e) => btn(e.znak, e.szukaj, e.znak))), ...wDzialach(true)].flat(2).filter(Boolean);
     lista.replaceChildren(...(w.length ? w : [h('p', { klasa: 'pusto' }, 'Nic nie pasuje')]));
   }
   szukaj.addEventListener('input', () => { rysuj(); lista.scrollTop = 0; });
-  szukaj.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); lista.querySelector('button')?.click(); } });
+  szukaj.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); lista.querySelector('button:not(.zamknieta)')?.click(); } });
   const okno = h('div', { klasa: 'lista-wyboru wybor-emotki', role: 'dialog', 'aria-label': 'Emotki', onkeydown: (e) => { if (e.key === 'Escape') { e.stopPropagation(); zamknijEmotki(); przy.focus(); } } }, szukaj, lista,
     h('div', { klasa: 'stopka' }, napis, brak && h('button', { type: 'button', klasa: 'tekstowy', onclick: () => daj('') }, 'Bez ikony'), dodawanie(() => { szukaj.value = ''; rysuj(); lista.scrollTop = 0; })));
   rysuj();
@@ -118,9 +124,19 @@ function wstawW(pole, przed, po = '', caly) {
   pole.dispatchEvent(new Event('input', { bubbles: true }));
 }
 const guzikEmotek = (pole) => { const b = h('button', { type: 'button', klasa: 'nar', 'aria-label': 'Wstaw emotkę', title: 'Wstaw emotkę', onclick: () => wybierzEmotke(b, (v) => v && wstawW(pole, v)) }, ico('usmiech', 20)); return b; };
+function wstawMiejsce(przy, pole) { // lista kanałów i ról, na Discordzie zrobi się z nich kolorowy odnośnik
+  const { selectionStart: a, selectionEnd: b } = pole;
+  const daj = (v) => { zamknij(); pole.setSelectionRange(a, b); wstawW(pole, v); };
+  const lista = h('div', { klasa: 'miejsca' });
+  const rysuj = (q = '') => { const f = (l) => l.filter((x) => x.nazwa.toLowerCase().includes(q.toLowerCase())).slice(0, 60), k = f(miejsca.kanaly), r = f(miejsca.role); lista.replaceChildren(...(k.length ? [h('i', {}, 'Kanały'), ...k.map((x) => h('button', { type: 'button', onclick: () => daj(`<#${x.id}>`) }, '# ', x.nazwa))] : []), ...(r.length ? [h('i', {}, 'Role'), ...r.map((x) => h('button', { type: 'button', onclick: () => daj(`<@&${x.id}>`) }, '@', x.nazwa))] : []), ...(k.length + r.length ? [] : [h('i', {}, 'Nic nie znaleziono')])); };
+  rysuj();
+  const szukaj = h('input', { klasa: 'wpis', placeholder: 'Szukaj', 'aria-label': 'Szukaj kanału albo roli', oninput: (e) => rysuj(e.target.value) });
+  const zamknij = dymek(przy, h('div', { klasa: 'wybor-miejsca' }, szukaj, lista), 'Wstaw kanał albo rolę');
+  if (szukaj.isConnected) szukaj.focus();
+}
 export function edytor(pole) { // pole jest pierwsze, żeby klik w etykietę trafiał w tekst
   const n = (nazwa, napis, f, klasa = '') => h('button', { type: 'button', klasa: `nar ${klasa}`, 'aria-label': nazwa, title: nazwa, onclick: f }, napis);
-  return h('div', { klasa: 'edytor' }, pole, h('div', { klasa: 'narzedzia', role: 'toolbar', 'aria-label': 'Formatowanie' }, n('Pogrubienie', 'B', () => wstawW(pole, '**', '**'), 'gruby'), n('Kursywa', 'I', () => wstawW(pole, '*', '*'), 'kurs'), n('Nagłówek', 'H', () => wstawW(pole, '### ', '', true), 'gruby'), n('Lista', ico('lista', 18), () => wstawW(pole, '- ', '', true)), n('Cytat', '❝', () => wstawW(pole, '> ', '', true)), n('Kreska', '—', () => wstawW(pole, `${pole.selectionStart && pole.value[pole.selectionStart - 1] !== '\n' ? '\n' : ''}---\n`)), n('Świecący pasek', ico('blask', 19), () => { const { selectionStart: a, selectionEnd: b } = pole; wybierzPasek('', (v) => { if (!v) return; pole.setSelectionRange(a, b); wstawW(pole, `${a && pole.value[a - 1] !== '\n' ? '\n' : ''}--- ${v.replace('-', ' ')} ---\n`); }, false); }), guzikEmotek(pole)));
+  return h('div', { klasa: 'edytor' }, pole, h('div', { klasa: 'narzedzia', role: 'toolbar', 'aria-label': 'Formatowanie' }, n('Pogrubienie', 'B', () => wstawW(pole, '**', '**'), 'gruby'), n('Kursywa', 'I', () => wstawW(pole, '*', '*'), 'kurs'), n('Nagłówek', 'H', () => wstawW(pole, '### ', '', true), 'gruby'), n('Lista', ico('lista', 18), () => wstawW(pole, '- ', '', true)), n('Cytat', '❝', () => wstawW(pole, '> ', '', true)), n('Kreska', '—', () => wstawW(pole, `${pole.selectionStart && pole.value[pole.selectionStart - 1] !== '\n' ? '\n' : ''}---\n`)), n('Świecący pasek', ico('blask', 19), () => { const { selectionStart: a, selectionEnd: b } = pole; wybierzPasek('', (v) => { if (!v) return; pole.setSelectionRange(a, b); wstawW(pole, `${a && pole.value[a - 1] !== '\n' ? '\n' : ''}--- ${v.replace('-', ' ')} ---\n`); }, false); }), (() => { const b = n('Wstaw kanał albo rolę', '#', () => wstawMiejsce(b, pole)); return b; })(), guzikEmotek(pole)));
 }
 export const zEmotka = (pole) => h('span', { klasa: 'zemotka' }, pole, guzikEmotek(pole));
 export function poleIkony(x, k, zmiana, nazwa = 'Ikona') {

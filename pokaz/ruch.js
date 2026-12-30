@@ -1,5 +1,5 @@
 // Listy wyboru, okienka i płynne przejścia.
-import { h, ico } from './elementy.js';
+import { h, ico, stan, znakMiejsca } from './elementy.js';
 
 const mniejRuchu = matchMedia('(prefers-reduced-motion: reduce)');
 const GLADKO = 'cubic-bezier(.22,1,.36,1)';
@@ -27,11 +27,14 @@ function otworzListe(s) {
   zamknijListe();
   if (s.disabled || !s.options.length) return;
   const nazwa = s.getAttribute('aria-label') ?? '';
-  const poz = [...s.options].map((o, i) => h('div', { klasa: `opcja${o.value ? '' : ' pusta'}`, role: 'option', id: `opcja-${i}`, 'aria-selected': String(o.selected), 'data-v': o.value }, h('span', {}, o.textContent), o.selected && ico('ptaszek', 18)));
-  const lista = h('div', { klasa: 'opcje', role: 'listbox', 'aria-label': nazwa, tabindex: '-1', id: 'opcje' }, poz);
+  const rodzaj = s.dataset.rodzaj;
+  const poz = [...s.options].map((o, i) => h('div', { klasa: `opcja${o.value ? '' : ' pusta'}`, role: 'option', id: `opcja-${i}`, 'aria-selected': String(o.selected), 'data-v': o.value }, rodzaj && o.value && znakMiejsca(rodzaj), h('span', {}, o.textContent), o.selected && ico('ptaszek', 18)));
+  const lista = h('div', { klasa: 'opcje', role: 'listbox', 'aria-label': nazwa, tabindex: '-1', id: 'opcje' });
+  let g = '';
+  poz.forEach((p, i) => { const n = s.options[i].dataset.g ?? ''; if (n !== g) { g = n; if (n) lista.append(h('div', { klasa: 'grupa-o', role: 'presentation' }, n)); } lista.append(p); });
   const brak = h('p', { klasa: 'pusto', hidden: true }, 'Nic nie pasuje');
   const szukaj = poz.length > 8 && h('input', { klasa: 'wpis', type: 'text', placeholder: 'Szukaj', role: 'combobox', 'aria-label': `Szukaj: ${nazwa}`, 'aria-expanded': 'true', 'aria-controls': 'opcje', autocomplete: 'off', spellcheck: 'false' });
-  const okno = h('div', { klasa: 'lista-wyboru' }, szukaj, lista, brak);
+  const okno = h('div', { klasa: `lista-wyboru${rodzaj ? ' miejsca-l' : ''}` }, szukaj, lista, brak);
   const cel = szukaj || lista;
   let akt = Math.max(0, s.selectedIndex);
   const widoczne = () => poz.filter((p) => !p.hidden);
@@ -55,6 +58,7 @@ function otworzListe(s) {
   if (szukaj) szukaj.addEventListener('input', () => {
     const q = szukaj.value.trim().toLowerCase();
     for (const p of poz) p.hidden = !p.textContent.toLowerCase().includes(q);
+    for (const n of lista.querySelectorAll('.grupa-o')) { let p = n.nextElementSibling, jest = false; while (p?.matches('.opcja')) { jest ||= !p.hidden; p = p.nextElementSibling; } n.hidden = !jest; }
     brak.hidden = widoczne().length > 0;
     zaznacz(poz.indexOf(widoczne()[0]));
   });
@@ -68,13 +72,14 @@ function otworzListe(s) {
     else if (e.key === 'Tab') zamknijListe(true);
   });
   document.body.append(okno);
-  const r = s.getBoundingClientRect();
+  const r = (s.closest('.pole-m') ?? s).getBoundingClientRect();
   const M = 10;
   const pod = innerHeight - r.bottom - M * 2;
   const nad = r.top - M * 2;
   const wGore = pod < Math.min(okno.offsetHeight, 240) && nad > pod;
   okno.style.maxHeight = `${Math.min(360, Math.max(140, wGore ? nad : pod))}px`;
   okno.style.minWidth = `${Math.min(innerWidth - M * 2, Math.max(r.width, 200))}px`;
+  if (rodzaj) okno.style.maxWidth = `${Math.min(innerWidth - M * 2, Math.max(r.width, 340))}px`;
   const doPrawej = getComputedStyle(s).textAlign === 'right';
   const x = doPrawej ? r.right - okno.offsetWidth : r.left;
   okno.style.left = `${Math.max(M, Math.min(x, innerWidth - okno.offsetWidth - M))}px`;
@@ -100,6 +105,13 @@ document.addEventListener('scroll', (e) => { if (otwarta && !otwarta.okno.contai
 addEventListener('resize', () => zamknijListe());
 
 // ---------- okienka ----------
+// Okienko wyrasta z miejsca, w które ktoś przed chwilą kliknął.
+let klik = { x: 0, y: 0, t: -1e9 };
+document.addEventListener('click', (e) => { if (e.clientX || e.clientY) klik = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+function otworzOkno(d) {
+  d.showModal();
+  if (performance.now() - klik.t < 1500) d.style.transformOrigin = `${klik.x - (innerWidth - d.offsetWidth) / 2}px ${klik.y - (innerHeight - d.offsetHeight) / 2}px`;
+}
 function okienko(tresc, { tak, zle, pole }) {
   return new Promise((ok) => {
     let koniec = false;
@@ -110,10 +122,17 @@ function okienko(tresc, { tak, zle, pole }) {
     d.addEventListener('cancel', (e) => { e.preventDefault(); zamknij(null); });
     d.addEventListener('mousedown', (e) => { if (e.target === d) zamknij(null); }); // kliknięcie w tło
     document.body.append(d);
-    d.showModal();
+    otworzOkno(d);
     if (pole) { pole.focus(); pole.select(); } else (zle ? anuluj : zgoda).focus();
   });
 }
+// Pytanie przy wychodzeniu z ekranu: 'zapisz', 'porzuc' albo null, gdy ktoś chce zostać.
+export const zapytajZapis = () => new Promise((ok) => {
+  const guzik = (n, klasa, w) => h('button', { type: 'button', klasa, onclick: () => { ok(w); zamknij(); } }, n);
+  const g = guzik('Zapisz', 'gl', 'zapisz');
+  const zamknij = okno('Zapisać zmiany?', h('span', { klasa: 'maly' }, 'Bez zapisania przepadną.'), [g, guzik('Nie zapisuj', 'cichy zly', 'porzuc')], () => ok(null));
+  g.focus();
+});
 export const potwierdz = async (tresc, tak = 'Tak', zle = false) => Boolean(await okienko(tresc, { tak, zle }));
 export const zapytaj = (tresc, wartosc, tryb = 'numeric') => okienko(tresc, { tak: 'Zapisz', pole: h('input', { klasa: 'wpis', value: String(wartosc), inputmode: tryb, autocomplete: 'off', 'aria-labelledby': 'okienko-tekst' }) });
 
@@ -124,7 +143,7 @@ export function okno(tytul, tresc, stopka, zamknieto) {
   d.addEventListener('cancel', (e) => { e.preventDefault(); zamknij(); });
   d.addEventListener('mousedown', (e) => { if (e.target === d) zamknij(); });
   document.body.append(d);
-  d.showModal();
+  otworzOkno(d);
   return zamknij;
 }
 // Mały panel przy przycisku: kalendarz albo paleta.
@@ -169,7 +188,7 @@ if (program) {
     if (pyta) return;
     pyta = true;
     const wyslij = (co) => () => { zamknij(); program.postMessage(co); };
-    const zamknij = okno('Zamknąć Keel?', [document.querySelector('[data-zapisz]:not(:disabled)') && h('div', { klasa: 'uwaga' }, 'Masz niezapisane zmiany.'), h('div', { klasa: 'wybory' },
+    const zamknij = okno('Zamknąć Keel?', [stan.niezapisane && h('div', { klasa: 'uwaga' }, 'Masz niezapisane zmiany.'), h('div', { klasa: 'wybory' },
       h('button', { type: 'button', onclick: wyslij('ukryj') }, h('b', {}, 'Zostaw w tle'), h('small', {}, 'Okno znika, a bot dalej działa. Wrócisz przez ikonę przy zegarze')),
       h('button', { type: 'button', klasa: 'zly', onclick: wyslij('zakoncz') }, h('b', {}, 'Zakończ'), h('small', {}, 'Bot przestanie odpowiadać na Discordzie')))].filter(Boolean), null, () => { pyta = false; });
   });
@@ -213,3 +232,38 @@ export function podmien(kont, ...dzieci) {
   }
   if (f) [...kont.querySelectorAll('[aria-label]')].find((e) => e.getAttribute('aria-label') === f)?.focus({ preventScroll: true });
 }
+
+// Światło na szkle idzie za myszką. Bez ruchu myszki nic się nie rysuje.
+const SZKLO = '.menu,.lewa,.spis,.waski,.pasek-start,main>.karta,.prawa .discord,.prawa .karta,.rozmowa,.logowanie form';
+// Leży na osobnej warstwie, którą karta tylko przesuwa, więc panele nie malują się od nowa.
+const blask = h('div', { klasa: 'blask', 'aria-hidden': 'true' });
+document.body.append(blask);
+let mysz = null, klatka = 0;
+function przesunSwiatlo() {
+  klatka = 0;
+  if (!mysz) return;
+  const { x, y } = mysz;
+  let n = 0;
+  for (const s of document.querySelectorAll(SZKLO)) {
+    const r = s.getBoundingClientRect();
+    if (!r.width || x < r.left - 420 || x > r.right + 420 || y < r.top - 420 || y > r.bottom + 420) continue;
+    const o = blask.children[n] ?? blask.appendChild(h('div', {}, h('i')));
+    n++;
+    const m = [r.left, r.top, r.width, r.height].map(Math.round), k = m.join();
+    if (o.dataset.m !== k) { o.dataset.m = k; o.style.left = `${m[0]}px`; o.style.top = `${m[1]}px`; o.style.width = `${m[2]}px`; o.style.height = `${m[3]}px`; }
+    o.hidden = false;
+    o.firstChild.style.transform = `translate3d(${Math.round(x - m[0])}px,${Math.round(y - m[1])}px,0)`;
+  }
+  for (; n < blask.children.length; n++) blask.children[n].hidden = true;
+  blask.classList.add('widac');
+}
+const swiatlo = () => { klatka ||= requestAnimationFrame(przesunSwiatlo); };
+const zgas = () => { mysz = null; blask.classList.remove('widac'); };
+addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' || document.documentElement.dataset.swiatlo === 'false' || mniejRuchu.matches) { if (mysz) zgas(); return; }
+  mysz = { x: e.clientX, y: e.clientY };
+  swiatlo();
+}, { passive: true });
+addEventListener('scroll', () => mysz && swiatlo(), { passive: true, capture: true });
+document.documentElement.addEventListener('pointerleave', zgas);
+new MutationObserver(zgas).observe(document.getElementById('app'), { childList: true }); // nowy ekran: światło wraca przy ruchu myszki
