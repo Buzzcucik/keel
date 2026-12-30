@@ -22,27 +22,34 @@
 <div class="tabela"><table>
 <thead><tr><th>Funkcja</th><th>Co zapisujemy</th></tr></thead>
 <tbody>
-<tr><td>Podstawa działania</td><td>ID i nazwa serwera, kanałów i ról, ustawienia bota oraz dziennik działań: co się stało, kto to zrobił i kiedy</td></tr>
-<tr><td>Tickety</td><td>ID i nazwa osoby, temat, odpowiedzi z formularza, daty, kto zamknął ticket, powód i ocena. Zapis rozmowy trafia na kanał logów na Discordzie</td></tr>
-<tr><td>Moderacja i ochrona</td><td>ID i nazwa osoby, ostrzeżenia i kary z powodem, zatrzymane najazdy i wykryte próby oszustwa</td></tr>
+<tr><td>Podstawa działania</td><td>ID i nazwa serwera, kanałów i ról, ustawienia bota oraz dziennik działań: co się stało, kto to zrobił i kiedy (1000 ostatnich wpisów, czasem z fragmentem wpisanego tekstu)</td></tr>
+<tr><td>Tickety</td><td>ID i nazwa osoby, temat, odpowiedzi z formularza, daty, kto prowadził i zamknął ticket, powód i ocena. Zapis rozmowy trafia na kanał logów na Discordzie</td></tr>
+<tr><td>Moderacja i ochrona</td><td>ID i nazwa osoby, ostrzeżenia i kary z powodem, zatrzymane najazdy i wykryte próby oszustwa, czas kar tymczasowych</td></tr>
 <tr><td>Poziomy</td><td>ID i nazwa osoby, liczba punktów i czas ostatnich punktów. Treści wiadomości tu nie zapisujemy</td></tr>
 <tr><td>Sugestie, konkursy, przypomnienia, podania</td><td>Treść, którą ktoś sam wpisał, jego ID oraz głosy i udział</td></tr>
 <tr><td>Urodziny</td><td>Dzień i miesiąc, jeśli ktoś sam je poda. O rok nie pytamy</td></tr>
 <tr><td>Zaproszenia</td><td>Kto kogo zaprosił na serwer</td></tr>
-<tr><td>Weryfikacja kontem Roblox</td><td>Połączenie ID z Discorda z kontem Roblox</td></tr>
-<tr><td>Kopie serwera</td><td>Role, kanały, uprawnienia, role osób i ostatnie wiadomości: treść, autor, data i nazwy załączników. Zapis wiadomości można wyłączyć w panelu</td></tr>
+<tr><td>Weryfikacja nowych osób</td><td>ID osób czekających na decyzję obsługi i czas zgłoszenia</td></tr>
+<tr><td>Weryfikacja kontem Roblox</td><td>ID z Discorda, ID i nazwa konta Roblox oraz data połączenia</td></tr>
+<tr><td>Kanały głosowe na życzenie</td><td>ID osoby, która założyła kanał, i czas</td></tr>
+<tr><td>Tablica najlepszych wiadomości i liczenie</td><td>ID wiadomości i liczba reakcji oraz ID ostatniej osoby, która podała liczbę. Bot kopiuje najlepsze wiadomości na wybrany kanał Discorda</td></tr>
+<tr><td>Asystent AI</td><td>Informacje wpisane przez administrację i treść publicznych kanałów, które wskaże, oraz jej klucz do Groq</td></tr>
+<tr><td>Dodane zdjęcia i teksty</td><td>Zdjęcia, ogłoszenia, komendy i inne treści dodane w panelu</td></tr>
+<tr><td>Kopie serwera</td><td>Role, kanały, uprawnienia, role osób i ostatnie wiadomości: treść, nazwa i link do zdjęcia autora, data i nazwy załączników. Zapis wiadomości można wyłączyć w panelu</td></tr>
 <tr><td>Konto w panelu</td><td>Login, skrót hasła, czas i rodzaj urządzenia z 10 ostatnich logowań oraz zapamiętane urządzenia</td></tr>
+<tr><td>Zamówienie bota</td><td>Kontakt do klienta, notatka, pakiet, ceny, terminy i historia wpłat. Numerów kart ani kont nie zapisujemy</td></tr>
 </tbody></table></div>
 <h2>Treść wiadomości</h2>
-<p>Bot czyta wiadomości na kanałach, do których ma dostęp. Potrzebuje tego do automoderacji, ochrony przed oszustwami, ticketów, własnych komend, automatycznych odpowiedzi, poziomów, logów i kopii serwera. Ostatnie wiadomości trzyma krótko w pamięci programu. Na stałe zapisuje je tylko w kopiach serwera. Gdy administracja włączy pełne logi, bot wysyła treść usuniętych i zmienionych wiadomości na wybrany kanał Discorda.</p>
+<p>Bot czyta wiadomości na kanałach, do których ma dostęp. Potrzebuje tego do automoderacji, ochrony przed oszustwami, ticketów, własnych komend, automatycznych odpowiedzi, poziomów, logów i kopii serwera. Ostatnie wiadomości trzyma krótko w pamięci programu. Na dysku zapisuje je tylko w trzech przypadkach: w kopiach serwera, w dzienniku, gdy automoderacja usunie wiadomość (do 400 znaków), oraz z publicznych kanałów wskazanych asystentowi AI. Gdy administracja włączy pełne logi, bot wysyła treść usuniętych i zmienionych wiadomości, wejścia i wyjścia, także z kanałów głosowych, oraz zmiany ról na wybrany kanał Discorda.</p>
 <p>Nie sprzedajemy danych, nie używamy ich do reklam i nie uczymy na nich sztucznej inteligencji.</p>
 <h2>Lista osób</h2>
 <p>Bot widzi osoby na serwerze oraz ich role. Potrzebuje tego do powitań, weryfikacji, nadawania ról, liczników i ochrony przed najazdami.</p>
 <h2>Komu przekazujemy dane</h2>
 <ul>
 <li><a href="https://discord.com/privacy">Discord</a>, bo bot działa na Discordzie.</li>
-<li><a href="https://groq.com/privacy-policy">Groq</a> w USA, tylko gdy administracja włączy asystenta AI i poda własny klucz. Trafiają tam ostatnie wiadomości z ticketu, informacje wpisane w panelu, a przy korzystaniu z Pomocnika AI także ta rozmowa oraz nazwy kanałów i funkcji.</li>
+<li><a href="https://groq.com/privacy-policy">Groq</a> w USA, tylko gdy administracja włączy asystenta AI i poda własny klucz. Trafiają tam odpowiedzi z formularza i ostatnie wiadomości z ticketu, informacje wpisane w panelu lub pobrane ze wskazanych kanałów, a przy korzystaniu z Pomocnika AI także ta rozmowa oraz nazwy kanałów i funkcji.</li>
 <li>Roblox, Twitch i YouTube, tylko przy włączonej weryfikacji Roblox albo powiadomieniach. Pytamy tam o konkretne konto lub kanał.</li>
+<li>Serwer mapy Minecraft albo gra Roblox, tylko przy włączonej mapie na żywo. Bot pobiera stamtąd pozycje i nazwy graczy i pokazuje je na Discordzie. Danych z Discorda tam nie wysyła.</li>
 <li>Organy państwa, jeśli wymaga tego prawo.</li>
 </ul>
 <p>Dane zapisane przez bota widzi administracja serwera, która ma login do panelu, oraz my, gdy pomagamy lub naprawiamy błąd.</p>
@@ -51,7 +58,7 @@
 <h2>Jak długo je trzymamy</h2>
 <ul>
 <li>Dane serwera trzymamy, dopóki administracja korzysta z bota albo poprosi o usunięcie. Samo wyrzucenie bota lub wyjście z serwera nie kasuje ich od razu, dlatego napisz do nas, jeśli chcesz je usunąć.</li>
-<li>Codzienne kopie ustawień: 14 ostatnich.</li>
+<li>Codzienne kopie ustawień: 14 ostatnich. Kopie zrobione ręcznie: 5 ostatnich.</li>
 <li>Kopie serwera: 12 ostatnich. Kopia zrobiona przed nagłym usunięciem kanałów czeka, aż administracja ją skasuje.</li>
 <li>Historia ticketów: najwyżej 2000 ostatnich na serwer.</li>
 </ul>
