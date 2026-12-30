@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prywatność i cookies, Keel</title>
-<meta name="description" content="Co zapisuje strona i panel Keel oraz jak to usunąć.">
+<title>Polityka prywatności, Keel Bot</title>
+<meta name="description" content="Jakie dane zapisuje Keel Bot, po co i jak je usunąć.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="ikona.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="strona.css?v=3">
@@ -14,40 +14,66 @@
 <body class="spokojna">
 <header><a class="marka" href="./"><img src="ikona.svg?v=2" alt="" width="32" height="32">Keel</a></header>
 <main class="tekst">
-<h1>Prywatność i cookies</h1>
-<p>Stan na 30 grudnia 2026. Boty i panel działają na serwerze, którym zarządza Keel. Kto odpowiada za dane i jak się z nim skontaktować, podamy tu przed rozpoczęciem sprzedaży.</p>
-<h2>Ta strona</h2>
-<p>Keel nie ustawia tu plików cookies, nie liczy odwiedzin i nie wyświetla reklam. Stronę udostępnia GitHub, który widzi adres IP. Zasady opisuje <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub w swojej polityce prywatności</a>.</p>
-<h2>Cookies i pamięć przeglądarki</h2>
+<h1>Polityka prywatności Keel Bot</h1>
+<p>Obowiązuje od 30 grudnia 2026. <a href="privacy.html" lang="en" hreflang="en">English version</a></p>
+<p>Keel Bot to bot na serwery Discord z panelem w przeglądarce. Tu opisujemy, jakie dane zapisuje, po co i jak je usunąć. Bota prowadzi operator Keel, na GitHubie konto Buzzcucik. Dalej piszemy o nim „my”.</p>
+<h2>Jakie dane zapisujemy</h2>
+<p>Większość danych powstaje dopiero wtedy, gdy administracja serwera włączy daną funkcję.</p>
+<div class="tabela"><table>
+<thead><tr><th>Funkcja</th><th>Co zapisujemy</th></tr></thead>
+<tbody>
+<tr><td>Podstawa działania</td><td>ID i nazwa serwera, kanałów i ról, ustawienia bota oraz dziennik działań: co się stało, kto to zrobił i kiedy</td></tr>
+<tr><td>Tickety</td><td>ID i nazwa osoby, temat, odpowiedzi z formularza, daty, kto zamknął ticket, powód i ocena. Zapis rozmowy trafia na kanał logów na Discordzie</td></tr>
+<tr><td>Moderacja i ochrona</td><td>ID i nazwa osoby, ostrzeżenia i kary z powodem, zatrzymane najazdy i wykryte próby oszustwa</td></tr>
+<tr><td>Poziomy</td><td>ID i nazwa osoby, liczba punktów i czas ostatnich punktów. Treści wiadomości tu nie zapisujemy</td></tr>
+<tr><td>Sugestie, konkursy, przypomnienia, podania</td><td>Treść, którą ktoś sam wpisał, jego ID oraz głosy i udział</td></tr>
+<tr><td>Urodziny</td><td>Dzień i miesiąc, jeśli ktoś sam je poda. O rok nie pytamy</td></tr>
+<tr><td>Zaproszenia</td><td>Kto kogo zaprosił na serwer</td></tr>
+<tr><td>Weryfikacja kontem Roblox</td><td>Połączenie ID z Discorda z kontem Roblox</td></tr>
+<tr><td>Kopie serwera</td><td>Role, kanały, uprawnienia, role osób i ostatnie wiadomości: treść, autor, data i nazwy załączników. Zapis wiadomości można wyłączyć w panelu</td></tr>
+<tr><td>Konto w panelu</td><td>Login, skrót hasła, czas i rodzaj urządzenia z 10 ostatnich logowań oraz zapamiętane urządzenia</td></tr>
+</tbody></table></div>
+<h2>Treść wiadomości</h2>
+<p>Bot czyta wiadomości na kanałach, do których ma dostęp. Potrzebuje tego do automoderacji, ochrony przed oszustwami, ticketów, własnych komend, automatycznych odpowiedzi, poziomów, logów i kopii serwera. Ostatnie wiadomości trzyma krótko w pamięci programu. Na stałe zapisuje je tylko w kopiach serwera. Gdy administracja włączy pełne logi, bot wysyła treść usuniętych i zmienionych wiadomości na wybrany kanał Discorda.</p>
+<p>Nie sprzedajemy danych, nie używamy ich do reklam i nie uczymy na nich sztucznej inteligencji.</p>
+<h2>Lista osób</h2>
+<p>Bot widzi osoby na serwerze oraz ich role. Potrzebuje tego do powitań, weryfikacji, nadawania ról, liczników i ochrony przed najazdami.</p>
+<h2>Komu przekazujemy dane</h2>
+<ul>
+<li><a href="https://discord.com/privacy">Discord</a>, bo bot działa na Discordzie.</li>
+<li><a href="https://groq.com/privacy-policy">Groq</a> w USA, tylko gdy administracja włączy asystenta AI i poda własny klucz. Trafiają tam ostatnie wiadomości z ticketu, informacje wpisane w panelu, a przy korzystaniu z Pomocnika AI także ta rozmowa oraz nazwy kanałów i funkcji.</li>
+<li>Roblox, Twitch i YouTube, tylko przy włączonej weryfikacji Roblox albo powiadomieniach. Pytamy tam o konkretne konto lub kanał.</li>
+<li>Organy państwa, jeśli wymaga tego prawo.</li>
+</ul>
+<p>Dane zapisane przez bota widzi administracja serwera, która ma login do panelu, oraz my, gdy pomagamy lub naprawiamy błąd.</p>
+<h2>Gdzie są dane i jak je chronimy</h2>
+<p>Dane leżą na urządzeniu, na którym prowadzimy bota. Są zaszyfrowane, także kopie i tokeny. Haseł nie znamy, bo zapisujemy tylko ich skrót. Każdy login do panelu widzi wyłącznie swojego bota.</p>
+<h2>Jak długo je trzymamy</h2>
+<ul>
+<li>Dane serwera trzymamy, dopóki administracja korzysta z bota albo poprosi o usunięcie. Samo wyrzucenie bota lub wyjście z serwera nie kasuje ich od razu, dlatego napisz do nas, jeśli chcesz je usunąć.</li>
+<li>Codzienne kopie ustawień: 14 ostatnich.</li>
+<li>Kopie serwera: 12 ostatnich. Kopia zrobiona przed nagłym usunięciem kanałów czeka, aż administracja ją skasuje.</li>
+<li>Historia ticketów: najwyżej 2000 ostatnich na serwer.</li>
+</ul>
+<h2>Twoje prawa i usunięcie danych</h2>
+<p>Możesz poprosić o wgląd w swoje dane, ich kopię, poprawienie, usunięcie albo ograniczenie, a także sprzeciwić się ich używaniu. Odpowiemy najpóźniej w ciągu 30 dni. Po usunięciu dane mogą jeszcze zostać w kopiach, dopóki nie zastąpią ich nowsze. Datę urodzin usuniesz komendą bota. Wiadomości wysłane na Discorda usuwa się na Discordzie. Możesz też złożyć skargę do Prezesa UODO.</p>
+<h2>Kontakt</h2>
+<p>Otwórz ticket na serwerze Keel na Discordzie albo napisz <a href="https://github.com/Buzzcucik/keel/issues">zgłoszenie na GitHubie</a>. Zgłoszenia na GitHubie są publiczne, więc nie wpisuj tam prywatnych danych. Wystarczy „prośba o usunięcie danych”, a resztę ustalimy prywatnie.</p>
+<h2>Podstawa prawna</h2>
+<p>Dane konta w panelu są potrzebne do świadczenia usługi. Dane z serwera przetwarzamy na zlecenie jego administracji. Zabezpieczenia i logowania zapisujemy, aby chronić usługę, czyli w naszym uzasadnionym interesie.</p>
+<h2>Wiek</h2>
+<p>Bot jest dla osób, które mogą korzystać z Discorda, czyli mają co najmniej 13 lat albo więcej, jeśli wymaga tego ich kraj. Jeśli zapisaliśmy dane młodszego dziecka, napisz, a je usuniemy.</p>
+<h2>Strona i cookies</h2>
+<p>Ta strona nie ustawia cookies, nie liczy odwiedzin i nie wyświetla reklam. Udostępnia ją GitHub, który widzi adres IP. Opisuje to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">polityka GitHuba</a>.</p>
 <div class="tabela"><table>
 <thead><tr><th>Nazwa</th><th>Po co</th><th>Jak długo</th></tr></thead>
 <tbody>
-<tr><td>sesja (cookie w panelu)</td><td>Pamięta, że jesteś po zalogowaniu. Bez niego panel nie działa</td><td>12 godzin, a po zaznaczeniu „Zapamiętaj to urządzenie” 30 dni. Znika po wylogowaniu</td></tr>
-<tr><td>motyw (pamięć przeglądarki, panel i pokaz)</td><td>Pamięta wybrany wygląd panelu</td><td>Do wyczyszczenia danych przeglądarki</td></tr>
-<tr><td>keel-styl-kanalow (pamięć przeglądarki, panel i pokaz)</td><td>Pamięta wybrany wzór nazw kanałów</td><td>Do wyczyszczenia danych przeglądarki</td></tr>
-<tr><td>keel-nowosci (pamięć przeglądarki, panel i pokaz)</td><td>Pamięta, które nowości są już przeczytane</td><td>Do wyczyszczenia danych przeglądarki</td></tr>
+<tr><td>sesja (cookie w panelu)</td><td>Pamięta, że jesteś po zalogowaniu</td><td>12 godzin, a po zaznaczeniu „Zapamiętaj to urządzenie” 30 dni</td></tr>
+<tr><td>motyw, keel-styl-kanalow, keel-nowosci (pamięć przeglądarki, panel i pokaz)</td><td>Pamięta wygląd panelu, wzór nazw kanałów i przeczytane nowości</td><td>Do wyczyszczenia danych przeglądarki</td></tr>
 <tr><td>keel (pamięć podręczna panelu)</td><td>Trzyma pliki wyglądu, bez Twoich danych</td><td>Do następnej aktualizacji</td></tr>
 </tbody></table></div>
-<p>To tylko rzeczy potrzebne do działania, bez śledzenia. Dlatego nie ma okienka z pytaniem o zgodę.</p>
-<h2>Co zapisujemy, gdy masz u nas bota</h2>
-<ul>
-<li>Login do panelu, skrót hasła oraz czas i rodzaj urządzenia z 10 ostatnich logowań.</li>
-<li>Token i ustawienia bota.</li>
-<li>Dane z Twojego serwera Discord potrzebne funkcjom: informacje o ticketach i oceny, ostrzeżenia i kary, punkty, sugestie, przypomnienia, udział w konkursach oraz dziennik działań.</li>
-<li>Dodane zdjęcia i kopie ustawień z ostatnich 14 dni.</li>
-<li>Kopie serwera: role, kanały, uprawnienia, role osób i ostatnie wiadomości z kanałów (treść, autor, data i nazwy załączników). Są zaszyfrowane. Zostaje 12 ostatnich, a kopia sprzed nagłego ubytku kanałów czeka, aż ją usuniesz. Zapis wiadomości wyłączysz w panelu.</li>
-<li>Logi serwera, jeśli je włączysz: treść usuniętych i zmienionych wiadomości, wejścia, zmiany ról i kary. Bot wysyła je na wybrany przez Ciebie kanał Discorda i nie zapisuje ich u siebie. Ostatnie wiadomości trzyma tylko w pamięci, najwyżej kilka godzin.</li>
-<li>Urodziny: dzień i miesiąc, jeśli ktoś sam je poda komendą. O rok bot nie pyta, a datę można usunąć.</li>
-<li>Tablica najlepszych wiadomości: bot kopiuje je na kanał wybrany na Discordzie. Skasowanie wiadomości usuwa ją też z tablicy.</li>
-<li>Lista zatrzymanych najazdów: nazwy kont i powód.</li>
-</ul>
-<p>Asystent AI działa tylko wtedy, gdy go włączysz i podłączysz swój klucz. Bot wysyła wtedy treść ticketu i informacje, które wpiszesz w panelu, do firmy Groq w USA. Klucz trzymamy zaszyfrowany. Bot wymienia dane z Discordem. Zapis zamkniętego ticketu trafia na wybrany przez Ciebie kanał logów na Discordzie.</p>
-<h2>Kto to widzi</h2>
-<p>Do panelu bota wchodzi tylko jego właściciel. Dostęp ma też Keel, bo prowadzi serwer i pomaga w ustawieniach. Serwer udostępnia firma Oracle.</p>
-<h2>Osoby z Twojego serwera</h2>
-<p>To Ty decydujesz, które funkcje bota są włączone. Powiedz osobom na serwerze, że bot zapisuje ich dane.</p>
-<h2>Usunięcie danych</h2>
-<p>Napisz do nas, a usuniemy konto, ustawienia i dane bota. Kopie znikają najpóźniej po 14 dniach. Wiadomości wysłane na Discorda usuwa się na Discordzie. Możesz też poprosić o wgląd w swoje dane albo ich poprawienie i złożyć skargę do Prezesa UODO.</p>
+<h2>Zmiany</h2>
+<p>Gdy zmienimy te zasady, podamy tu nową datę. O ważnych zmianach napiszemy też na serwerze Keel.</p>
 </main>
 <footer><a href="./">Strona główna</a></footer>
 </body>
